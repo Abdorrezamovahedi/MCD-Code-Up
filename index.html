@@ -57,6 +57,42 @@
       margin-inline: auto;
     }
 
+
+    /* GIF تبلیغاتی بالای سایت؛ فقط وقتی آدرس GIF تنظیم شود نمایش داده می‌شود */
+    .gif-ad-banner {
+      width: 100%;
+      display: none;
+      background: #eef8f1;
+      border-bottom: 1px solid #dcebe1;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .gif-ad-banner.is-visible {
+      display: block;
+    }
+
+    .gif-ad-banner a {
+      display: block;
+      line-height: 0;
+    }
+
+    .gif-ad-banner img {
+      display: block;
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      max-height: 180px;
+      object-fit: contain;
+      margin-inline: auto;
+    }
+
+    @media (max-width: 620px) {
+      .gif-ad-banner img {
+        max-height: 120px;
+      }
+    }
+
     .topbar {
       position: sticky;
       top: 0;
@@ -763,6 +799,12 @@
 </head>
 
 <body>
+  <!-- نوار تبلیغاتی GIF: آدرس تصویر را در تنظیمات پایین کد وارد کنید -->
+  <div class="gif-ad-banner" id="gifAdBanner" aria-label="تبلیغات">
+    <a id="gifAdLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="مشاهده تبلیغ">
+      <img id="gifAdImage" alt="تبلیغ">
+    </a>
+  </div>
   <header class="topbar">
     <div class="container nav">
       <a class="brand" href="#" aria-label="صفحه اصلی">
@@ -786,7 +828,8 @@
           <h1>به ما اعتماد کن تا<br><span class="hero-accent">حرفه ای شوی</span></h1>
           <p class="hero-description">ما تمام تلاشمان را می کنیم که بهترین آموزش هارا برای شما فراهم کنیم</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#tracks">راهنمای شروع و انتخاب  هدف <span style="color: red; font-size: 40px;">(مهم)</span><span aria-hidden="true">←</span></a>
+            <a class="btn btn-primary" href="#tracks">راهنمای شروع و انتخاب هدف <span
+                style="color: red; font-size: 40px;">(مهم)</span><span aria-hidden="true">←</span></a>
             <a class="btn btn-secondary" href="#about">درباره ما</a>
           </div>
           <div class="trust-line"><span class="trust-icon">✓</span>تلاش ما برای یادگیری شما </div>
@@ -815,10 +858,12 @@
             </div>
           </div>
           <div class="floating-chip chip-one">
-            <span class="chip-icon">⌘</span><span>بهترین امکانات یادگیری شما<span class="chip-small">کیفیت مفهوم درس ها</span></span>
+            <span class="chip-icon">⌘</span><span>بهترین امکانات یادگیری شما<span class="chip-small">کیفیت مفهوم درس
+                ها</span></span>
           </div>
           <div class="floating-chip chip-two">
-            <span class="chip-icon">✓</span><span>بهترین روش آموزشی برای شما<span class="chip-small">متن و توضیحات با  کیفید و عالی</span></span>
+            <span class="chip-icon">✓</span><span>بهترین روش آموزشی برای شما<span class="chip-small">متن و توضیحات با
+                کیفید و عالی</span></span>
           </div>
         </div>
       </div>
@@ -837,7 +882,7 @@
       <div class="tracks" aria-label="رشته‌های آموزشی با حرکت خودکار">
         <div class="track">
           <!-- گروه اول -->
-           <!-- ! -->
+          <!-- ! -->
           <article class="track-card">
             <div class="track-image"><img
                 src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJcmZY0Mzt6bOqLcHkLhxUbulTNLY0JjFhV0imGVFMng&s=10"
@@ -846,7 +891,9 @@
               <span class="track-label">طراحی وبسایت حرفه ای</span>
               <h3 class="track-title">آموزش طراحی وبسایت و مرنامه نویسی سمت سرور</h3>
               <p class="track-desc">آموزش جامع وب نویسی کامل و جامع</p>
-              <div class="track-bottom"><span>کلیک کن تا بهترین بشی</span><span class="track-arrow">←</span></div>
+              <a href="start_site/site_program/index.html">
+                <div class="track-bottom"><span>کلیک کن تا بهترین بشی</span><span class="track-arrow">←</span></div>
+              </a>
             </div>
           </article>
           <!-- ! -->
@@ -858,7 +905,9 @@
               <span class="track-label">اموزش بازی سازی حرفه ای</span>
               <h3 class="track-title">آموزش بازی سازی فوق حرفه ای و جامع برنامه نویسی</h3>
               <p class="track-desc">آموزش بازی سازی</p>
-              <div class="track-bottom"><span>برای شروع بازی سازی</span><span class="track-arrow">←</span></div>
+              <a href="start_site/program_game/index.html">
+                <div class="track-bottom"><span>برای شروع بازی سازی</span><span class="track-arrow">←</span></div>
+              </a>
             </div>
           </article>
           <!-- ! -->
@@ -870,7 +919,9 @@
               <span class="track-label">طراحی اپلیکیشن</span>
               <h3 class="track-title">دوره آموزش طراحی اپلیکیشن موبایل حرفه ای</h3>
               <p class="track-desc">آموزش حرفه ای و جامع اپ نویسی</p>
-              <div class="track-bottom"><span>برای نوشتن اپلیکیشن</span><span class="track-arrow">←</span></div>
+              <a href="start_site/program_app/index.html">
+                <div class="track-bottom"><span>برای نوشتن اپلیکیشن</span><span class="track-arrow">←</span></div>
+              </a>
             </div>
           </article>
           <!--  -->
@@ -883,7 +934,9 @@
               <span class="track-label">طراحی وبسایت حرفه ای</span>
               <h3 class="track-title">آموزش طراحی وبسایت و مرنامه نویسی سمت سرور</h3>
               <p class="track-desc">آموزش جامع وب نویسی کامل و جامع</p>
-              <div class="track-bottom"><span>کلیک کن تا بهترین بشی</span><span class="track-arrow">←</span></div>
+              <a href="start_site/site_program/index.html">
+                <div class="track-bottom"><span>کلیک کن تا بهترین بشی</span><span class="track-arrow">←</span></div>
+              </a>
             </div>
           </article>
           <!-- ! -->
@@ -895,7 +948,9 @@
               <span class="track-label">اموزش بازی سازی حرفه ای</span>
               <h3 class="track-title">آموزش بازی سازی فوق حرفه ای و جامع برنامه نویسی</h3>
               <p class="track-desc">آموزش بازی سازی</p>
-              <a href="#"><div class="track-bottom"><span>برای شروع بازی سازی</span><span class="track-arrow">←</span></div></a>
+              <a href="#">
+                <div class="track-bottom"><span>برای شروع بازی سازی</span><span class="track-arrow">←</span></div>
+              </a>
             </div>
           </article>
           <!-- ! -->
@@ -907,10 +962,12 @@
               <span class="track-label">طراحی اپلیکیشن</span>
               <h3 class="track-title">دوره آموزش طراحی اپلیکیشن موبایل حرفه ای</h3>
               <p class="track-desc">آموزش حرفه ای و جامع اپ نویسی</p>
-              <div class="track-bottom"><span>برای نوشتن اپلیکیشن</span><span class="track-arrow">←</span></div>
+              <a href="start_site/program_app/index.html">
+                <div class="track-bottom"><span>برای نوشتن اپلیکیشن</span><span class="track-arrow">←</span></div>
+              </a>
             </div>
           </article>
-<!-- ! -->
+          <!-- ! -->
         </div>
       </div>
     </section>
@@ -923,7 +980,7 @@
             <h2 class="intro-title">تضمین کیفیت آموزش های سایت (بیانیه سازنده MCD)</h2>
           </div>
           <div class="intro-body">
-            <p>ما در این سایت سعی  کرده ایم با کیفیت ترین آموزش ها را برای شما آماده کنیم تا شما استفده کنید.</p>
+            <p>ما در این سایت سعی کرده ایم با کیفیت ترین آموزش ها را برای شما آماده کنیم تا شما استفده کنید.</p>
             <p>ویژگی آموزش ها این است که همه متن های آموزش به صورت انسانی نوشته شده تا واقعا به شما یاد بدهیم</p>
             <p>پس به ما اعتماد کن و بدونه شک شروع به یادگیری کن . </p>
           </div>
@@ -939,15 +996,19 @@
 
         <h2>درباره رشته های آموزشی برنامه نویسی در سایت</h2>
         <p>در سایت رشته هایی از برنامه نویسی وجود دارد که به زودی هم در سایت رشته های آموزشی بیشتر می شوند <br>
-          شما با یادگیری هر رشته تا انتهای آن به برنامه نویس حرفه ای تبدیل میشوید و می توانید پروژه های سنگین بزنید و برای خودتا کسم و کار راه بی اندازید.
+          شما با یادگیری هر رشته تا انتهای آن به برنامه نویس حرفه ای تبدیل میشوید و می توانید پروژه های سنگین بزنید و
+          برای خودتا کسم و کار راه بی اندازید.
         </p>
 
-        <h2>روش یادگیری  در ذهن شما !</h2>
+        <h2>روش یادگیری در ذهن شما !</h2>
         <p>شما در صورتی میتوانید موفق شوید که پشت کار بالا و حل تمرین زیاد و مرور روزانه داشته باشید. <br>
-        اگر که این کار ها را نکردید و به نتیجه دلخواه نرسیدید بدانید که مشکل از تمرین شما بوده نه آموزش های سایت ما تمام لاشمان را کرده ایم که جامع تریم آموزش ها را ارائه دهیم .</p>
+          اگر که این کار ها را نکردید و به نتیجه دلخواه نرسیدید بدانید که مشکل از تمرین شما بوده نه آموزش های سایت ما
+          تمام لاشمان را کرده ایم که جامع تریم آموزش ها را ارائه دهیم .</p>
 
         <h2>شروع یادگیری برای افراد مبتدی و تازه کار</h2>
-        <p>اگر تازه می خواهید وارد دنیای برنامه نویسی شوید و دنیای بی انتهای  و شیرین برنامه نویسی را بشناسید  بهترین گزینه برای شما سایت ما ات چون ما در سایت مان جوری به شما برنامه نویسی رو یاد دانه ایم که افراد کبتئی و تازه کار هم به راحتی متوجه شوند</p>
+        <p>اگر تازه می خواهید وارد دنیای برنامه نویسی شوید و دنیای بی انتهای و شیرین برنامه نویسی را بشناسید بهترین
+          گزینه برای شما سایت ما ات چون ما در سایت مان جوری به شما برنامه نویسی رو یاد دانه ایم که افراد کبتئی و تازه
+          کار هم به راحتی متوجه شوند</p>
       </div>
     </section>
   </main>
@@ -958,16 +1019,44 @@
         <span class="brand-mark">&lt;/&gt;</span>
         <span class="brand-name">MCD Code Up</span>
       </a>
-      <span class="footer-copy">پشت کار داشته باش و تلاش کن و امیدت رو از دست نده شکست جزوی از راهه پس همین الان شروع به یادگیری کن </span>
+      <span class="footer-copy">پشت کار داشته باش و تلاش کن و امیدت رو از دست نده شکست جزوی از راهه پس همین الان شروع به
+        یادگیری کن </span>
       <nav class="footer-links" aria-label="لینک‌های پایانی">
-        <a href="https://www.aparat.com/MASTERCODE_MCD"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHgGLqGSgLxZRf5DsbfZN09C0csetKlO5qQ9rjR60sWw&s=10" width="20px"  alt="تصویر صفحه آپارات">کانال آپارات ما</a>
-        <a href="#"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9JNvMuKvq0Wo2owYAzl_BKNpoLUAPhtieHjbiFdi9tw&s=10" width="20px" alt="">تماس با ما</a>
-        <a href="#"><img src="https://rubika.ir/static/images/logos/minimal/minimal.png" width="20px" alt="">کانال روبیکا</a>
+        <a href="https://www.aparat.com/MASTERCODE_MCD"><img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHgGLqGSgLxZRf5DsbfZN09C0csetKlO5qQ9rjR60sWw&s=10"
+            width="20px" alt="تصویر صفحه آپارات">کانال آپارات ما</a>
+        <a href="#"><img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9JNvMuKvq0Wo2owYAzl_BKNpoLUAPhtieHjbiFdi9tw&s=10"
+            width="20px" alt="">تماس با ما</a>
+        <a href="#"><img src="https://rubika.ir/static/images/logos/minimal/minimal.png" width="20px" alt="">کانال
+          روبیکا</a>
       </nav>
     </div>
   </footer>
 
   <script>
+
+    // ===== تنظیمات نوار تبلیغاتی GIF =====
+    // آدرس مستقیم فایل GIF را در AD_GIF_URL قرار دهید. خالی باشد، نوار نمایش داده نمی‌شود.
+    const AD_GIF_URL = "gifs/site.gif";
+    // لینک مقصد تبلیغ (اختیاری). اگر خالی باشد، کلیک روی GIF غیرفعال می‌شود.
+    const AD_CLICK_URL = "start_site/site_program/index.html";
+
+    const gifAdBanner = document.getElementById("gifAdBanner");
+    const gifAdImage = document.getElementById("gifAdImage");
+    const gifAdLink = document.getElementById("gifAdLink");
+    if (AD_GIF_URL.trim()) {
+      gifAdImage.src = AD_GIF_URL.trim();
+      gifAdBanner.classList.add("is-visible");
+      if (AD_CLICK_URL.trim()) {
+        gifAdLink.href = AD_CLICK_URL.trim();
+      } else {
+        gifAdLink.removeAttribute("href");
+        gifAdLink.removeAttribute("target");
+        gifAdLink.style.cursor = "default";
+      }
+    }
+
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => {
