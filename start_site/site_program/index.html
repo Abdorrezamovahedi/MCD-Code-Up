@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="به دنیای سایت‌سازی در MCD Code Up خوش آمدید؛ آشنایی مختصر با مسیر فرانت‌اند و بک‌اند و انتخاب مسیر یادگیری.">
+    <title>ورود به دنیای سایت‌سازی | MCD Code Up</title>
+    <style>
+        :root {
+            --green: #188443;
+            --bright: #5bea8d;
+            --dark: #0b1710;
+            --ink: #19251c;
+            --muted: #667269;
+            --line: #e0e9e2;
+            --bg: #f7faf7
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+            line-height: 1.95
+        }
+
+        a:focus-visible {
+            outline: 3px solid #38c96e;
+            outline-offset: 4px
+        }
+
+        .wrap {
+            max-width: 1020px;
+            margin: auto;
+            padding: 0 22px
+        }
+
+        header {
+            background: var(--dark);
+            color: #f4fff7;
+            border-bottom: 1px solid #21432d
+        }
+
+        .nav {
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: inherit;
+            text-decoration: none;
+            font-weight: bold
+        }
+
+        .mark {
+            width: 37px;
+            height: 37px;
+            display: grid;
+            place-items: center;
+            border: 1px solid #36cb70;
+            border-radius: 11px;
+            color: #49e985;
+            font-family: monospace
+        }
+
+        .brand small {
+            display: block;
+            color: #65dc90;
+            font-size: 10px;
+            line-height: 1.3;
+            letter-spacing: 1px
+        }
+
+        .nav .navlink {
+            color: #b9e9c9;
+            font-size: 13px;
+            text-decoration: none
+        }
+
+        .hero {
+            background: radial-gradient(ellipse at 75% 0, rgba(35, 150, 75, .24), transparent 45%), linear-gradient(135deg, #0b1710, #10281a);
+            color: white;
+            text-align: center;
+            padding: 50px 18px 40px
+        }
+
+        .tag {
+            display: inline-block;
+            color: #78e99f;
+            border: 1px solid #2d7546;
+            background: #12301d;
+            border-radius: 30px;
+            padding: 5px 12px;
+            font-size: 12px;
+            margin-bottom: 13px
+        }
+
+        .hero h1 {
+            font-size: clamp(29px, 5vw, 47px);
+            line-height: 1.5;
+            margin: 0 0 10px
+        }
+
+        .hero h1 span {
+            color: var(--bright)
+        }
+
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            color: #c7d9cd;
+            font-size: clamp(14px, 2vw, 17px)
+        }
+
+        .subheader {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            padding: 14px 20px;
+            text-align: center;
+            color: #4e6355;
+            font-size: 14px
+        }
+
+        main {
+            padding-top: 34px;
+            padding-bottom: 60px
+        }
+
+        .intro {
+            max-width: 850px;
+            margin: 0 auto 32px
+        }
+
+        .label {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: bold;
+            margin-bottom: 6px
+        }
+
+        h2 {
+            font-size: clamp(22px, 3vw, 29px);
+            line-height: 1.65;
+            margin: 0 0 10px
+        }
+
+        p {
+            color: var(--muted);
+            margin: 0 0 12px
+        }
+
+        .intro p {
+            font-size: 15px
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 21px;
+            overflow: hidden;
+            margin: 22px 0 32px;
+            box-shadow: 0 8px 30px rgba(20, 60, 32, .045)
+        }
+
+        .media {
+            background: #0b1710;
+            padding: 14px
+        }
+
+        .media img {
+            width: 100%;
+            display: block;
+            aspect-ratio: 16/5;
+            object-fit: cover;
+            border-radius: 11px;
+            background: linear-gradient(120deg, #0d2015, #173b24);
+            border: 1px solid #1e5933
+        }
+
+        .placeholder {
+            display: none;
+            color: #7bdc9b;
+            text-align: center;
+            font-size: 12px;
+            padding: 15px
+        }
+
+        .cardbody {
+            padding: 21px 24px 24px
+        }
+
+        .kicker {
+            font-size: 12px;
+            color: var(--green);
+            font-weight: bold;
+            margin-bottom: 4px
+        }
+
+        .cardbody h2 {
+            font-size: 22px;
+            margin-bottom: 8px
+        }
+
+        .cardbody p {
+            font-size: 14px
+        }
+
+        .more {
+            display: inline-block;
+            color: #11763a;
+            font-weight: bold;
+            text-decoration: none;
+            border-bottom: 1px dashed #70b987;
+            padding-bottom: 2px;
+            font-size: 14px
+        }
+
+        .more:hover {
+            color: #064e24
+        }
+
+        .entry {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 9px 14px;
+            border: 1px solid #bfe2ca;
+            background: #edf8f0;
+            border-radius: 10px;
+            text-decoration: none;
+            border-bottom: 1px solid #bfe2ca
+        }
+
+        .entry:hover {
+            background: #e0f3e6
+        }
+
+        .end {
+            margin-top: 40px;
+            padding: 24px;
+            background: #edf6ef;
+            border: 1px solid #d7e8dc;
+            border-radius: 19px
+        }
+
+        .end h2 {
+            font-size: 21px
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 15px
+        }
+
+        .track {
+            display: inline-block;
+            border: 1px solid #cfe2d4;
+            background: white;
+            padding: 8px 12px;
+            border-radius: 11px;
+            text-decoration: none;
+            color: #28563a;
+            font-size: 13px
+        }
+
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--line);
+            padding: 21px;
+            color: #758078;
+            font-size: 12px
+        }
+
+        footer strong {
+            color: #267442
+        }
+
+        @media(max-width:650px) {
+            .wrap {
+                padding: 0 16px
+            }
+
+            .nav {
+                height: 58px
+            }
+
+            .hero {
+                padding: 39px 15px 33px
+            }
+
+            .hero h1 {
+                font-size: 30px
+            }
+
+            .subheader {
+                font-size: 13px;
+                padding: 12px 14px
+            }
+
+            .intro {
+                margin-bottom: 25px
+            }
+
+            .card {
+                margin: 17px 0 26px;
+                border-radius: 17px
+            }
+
+            .media {
+                padding: 9px
+            }
+
+            .media img {
+                aspect-ratio: 16/6
+            }
+
+            .cardbody {
+                padding: 17px
+            }
+
+            .cardbody h2 {
+                font-size: 20px
+            }
+
+            .cardbody p {
+                font-size: 13px
+            }
+
+            .end {
+                padding: 19px 16px;
+                margin-top: 30px
+            }
+
+            .track {
+                font-size: 12px;
+                padding: 7px 10px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+
+        /* رشته‌های پیشنهادی؛ ساختار و ظاهر کارت‌ها مشابه صفحه راهنما */
+        .suggest-section {
+            padding: 32px 0 12px
+        }
+
+        .suggest-head {
+            margin: 0 auto 18px;
+            max-width: 1000px;
+            padding: 0 22px
+        }
+
+        .suggest-eyebrow {
+            font-size: 12px;
+            font-weight: 800;
+            color: #16794a
+        }
+
+        .suggest-head h2 {
+            font-size: clamp(21px, 3vw, 29px);
+            margin: 5px 0
+        }
+
+        .suggest-head p {
+            margin: 0;
+            color: #68776e;
+            font-size: 13px;
+            max-width: 760px
+        }
+
+        .suggest-carousel {
+            direction: ltr;
+            overflow: hidden;
+            padding: 5px 0 18px
+        }
+
+        .suggest-track {
+            display: flex;
+            width: max-content;
+            gap: 15px;
+            animation: suggest-marquee 38s linear infinite
+        }
+
+        .suggest-carousel:hover .suggest-track {
+            animation-play-state: paused
+        }
+
+        .suggest-card {
+            width: clamp(260px, 30vw, 330px);
+            direction: rtl;
+            flex-shrink: 0;
+            background: #fff;
+            border: 1px solid #e3ebe5;
+            border-radius: 18px;
+            overflow: hidden
+        }
+
+        .suggest-card img {
+            width: 100%;
+            height: 165px;
+            object-fit: cover;
+            display: block;
+            background: #e7f2ea
+        }
+
+        .suggest-content {
+            padding: 15px
+        }
+
+        .suggest-label {
+            font-size: 11px;
+            color: #16794a;
+            font-weight: 700
+        }
+
+        .suggest-card h3 {
+            font-size: 17px;
+            margin: 3px 0
+        }
+
+        .suggest-card p {
+            font-size: 12px;
+            color: #68776e;
+            margin: 0;
+            min-height: 47px
+        }
+
+        .suggest-bottom {
+            border-top: 1px solid #eef3ef;
+            margin-top: 12px;
+            padding-top: 10px;
+            color: #16794a;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        @keyframes suggest-marquee {
+            from {
+                transform: translateX(0)
+            }
+
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        @media(max-width:650px) {
+            .suggest-head {
+                padding: 0 16px
+            }
+
+            .suggest-card {
+                width: 265px
+            }
+
+            .suggest-card img {
+                height: 145px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .suggest-track {
+                animation: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="wrap nav"><a class="brand" href="#"><span class="mark">&lt;/&gt;</span><span>MCD Code Up<small>LEARN
+                        • BUILD • GROW</small></span></a><a class="navlink" href="#paths">انتخاب مسیر ←</a></div>
+    </header>
+    <header>
+        <div class="wrap nav">
+            <a class="brand" href="#"></a><a class="navlink" href="../../index.html">صفحه اصلی ←</a>
+        </div>
+    </header>
+    <section class="hero"><span class="tag">ورود به دنیای لذت بخش وبسایت سازی</span>
+        <h1>به دنیای <span>سایت‌سازی</span> خوش آمدی!</h1>
+        <p>اینجا اولین قدم تو برای ورود به دنیای طراحی وب هست ما برای تو ارزوی موفقیت میکنیم.</p>
+    </section>
+    <div class="subheader">برای شروع اصلا نگران نباش لازم نیست از قبل چیزی بلد باشی فقط همین که داخل سایت هستی بسته! و
+        از همینجا شروع کن .</div>
+    <main class="wrap" id="paths">
+        <section class="intro">
+            <div class="label">یک آشنایی کوتاه</div>
+            <h2>چرا طراحی وبسایت ؟</h2>
+            <p>شما میتوانید هم رشته ای از برنامه نویسی که میخواهید رو انتخاب کید و یادبگیرید اما چرا ما به شما طراحی وب
+                سایت را پیشنهاد می کنیم ؟ جوب واقعیت اینه که طراحی وب سایت یکی از پردرامد ترین رشته های برنامه نویسی است
+                شما میتوانید با طراحی وبسایت از کار فرماها پروژه های سنگین در یافت کنید و از کارفرما قیمت بالایی دریافت
+                کنید یا میتوانید برای خود یک فروشگاه اینترنتی دست و پا کنید و بهترین درامد را داشته باشید از فروشگاه
+                اینتر نتی خود .</p>
+            <h2>چرا طراهی سایت یکی از رشته های پردارمد محسوب میشه؟</h2>
+            <p>جالبه که بدونبد اغلب افراد موفق و بیزینس دان اول از یک فروشگاه انلاین شروع به کار کره اند چون فروشگاه
+                آنلاین جایی برای هدایت کاربران است و هدایت کاربران نیاز به مهارد بالایی دارد و یک هنر محسوب میشود و اگر
+                به توانید مخاطب را در فروشگاه خود به کنترول خود دراورید تبریک میگویم شما توانسته اید یک بیزینس عالی و
+                خوب راه بی اندازید همچنان شما می توانید به عنواین یک فریلنسر عمل کنید فریلنسر یعنی افرادی که از کارفرما
+                ها پروژه دریافت می کنند و در مقابل آن پروژه مبقلی را بسه به سنگینی پروژه خود دریافت می کنند اگر شما بتوا
+                نید کار فرما های خود را جذب کنید و پروژه های سنگین بزنید و مبلغ چشم گیری دریافت کنید باز هم تبلیک میگم
+                شما موفق شده اید یک کسب و کار فریلنسری به راه بی اندازید.</p>
+        </section>
+        <!-- فرانت‌اند: GIF و لینک اطلاعات بیشتر را در تنظیمات پایین فایل قرار بده -->
+        <article class="card">
+            <div class="media"><img id="frontGif" alt="گیف معرفی فرانت‌اند" hidden>
+                <div class="placeholder" id="frontPlaceholder">آدرس GIF فرانت‌اند را در تنظیمات وارد کن.</div>
+            </div>
+            <div class="cardbody">
+                <div class="kicker">مسیر اول</div>
+                <h2>ورود به دنیای فرانت‌اند</h2>
+                <p>فرانت‌اند بخش قابل مشاهده سایت است؛ مثل ظاهر صفحات، متن‌ها، تصاویر، منوها، دکمه‌ها و فرم‌ها. با
+                    فرانت‌اند طراحی صفحه را به یک وب‌سایت واقعی تبدیل می‌کنی و تجربه‌ای می‌سازی که بازدیدکننده در مرورگر
+                    می‌بیند و با آن تعامل دارد.</p>
+                <p>اگر به طراحی ظاهری، ساخت صفحه‌های زیبا و دیدن نتیجه کارت علاقه داری، این مسیر می‌تواند شروع مناسبی
+                    برایت باشد.</p><a class="more entry" id="frontMore" href="#">ورود به دنیای فرانت‌اند ←</a>
+            </div>
+        </article>
+        <!-- بک‌اند: GIF و لینک اطلاعات بیشتر را در تنظیمات پایین فایل قرار بده -->
+        <article class="card">
+            <div class="media"><img id="backGif" alt="گیف معرفی بک‌اند" hidden>
+                <div class="placeholder" id="backPlaceholder">آدرس GIF بک‌اند را در تنظیمات وارد کن.</div>
+            </div>
+            <div class="cardbody">
+                <div class="kicker">مسیر دوم</div>
+                <h2>ورود به دنیای بک‌اند</h2>
+                <p>بک‌اند بخش پشت صحنه سایت است؛ جایی که اطلاعات پردازش می‌شوند، حساب‌های کاربری مدیریت می‌شوند، داده‌ها
+                    ذخیره می‌شوند و امکانات سایت کار می‌کنند. این بخش باعث می‌شود وب‌سایت بتواند کارهایی فراتر از نمایش
+                    صفحه انجام دهد.</p>
+                <p>اگر به منطق برنامه‌ها، حل مسئله و مدیریت اطلاعات علاقه داری، شاید بک‌اند مسیر مورد علاقه تو باشد.</p>
+                <a class="more entry" id="backMore" href="#">ورود به دنیای بک‌اند ←</a>
+            </div>
+        </article>
+        <section class="suggest-section" id="suggested-tracks">
+            <div class="suggest-head"><span class="suggest-eyebrow">EXPLORE PATHS</span>
+                <h2>آشنایی با مسیرهای برنامه‌نویسی</h2>
+                <p>مسیر مناسب خود را بر اساس علاقه، هدف و نوع پروژه‌هایی که دوست دارید بسازید، انتخاب کنید.</p>
+            </div>
+            <div class="suggest-carousel">
+                <div class="suggest-track" id="suggestTrack">
+                    <p class="track-loading">در حال دریافت رشته‌ها از صفحه اصلی...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer><strong>MCD Code Up</strong> — یادگیری برنامه‌نویسی، قدم‌به‌قدم و با مسیر روشن.</footer>
+    <script>
+        /* آدرس GIFها و صفحات آموزش را در این قسمت تنظیم کن. */
+        const FRONTEND_GIF_URL = "FRONTEND_GIF_URL_HERE";
+        const FRONTEND_INFO_URL = "FRONTEND_INFO_URL_HERE";
+        const BACKEND_GIF_URL = "BACKEND_GIF_URL_HERE";
+        const BACKEND_INFO_URL = "BACKEND_INFO_URL_HERE";
+        const MAIN_INDEX_URL = "../../index.html";
+        function loadGif(id, placeholder, url) { const img = document.getElementById(id), ph = document.getElementById(placeholder); if (url && !url.endsWith("_URL_HERE")) { img.src = url; img.hidden = false; ph.style.display = "none"; img.onerror = () => { img.hidden = true; ph.style.display = "block"; ph.textContent = "GIF بارگذاری نشد؛ آدرس را بررسی کن."; } } }
+        function setLink(id, url) { const a = document.getElementById(id); if (url && !url.endsWith("_URL_HERE")) a.href = url; else a.addEventListener("click", e => { e.preventDefault(); alert("آدرس مقصد را در تنظیمات انتهای فایل وارد کن."); }); }
+        loadGif("frontGif", "frontPlaceholder", FRONTEND_GIF_URL); loadGif("backGif", "backPlaceholder", BACKEND_GIF_URL); setLink("frontMore", FRONTEND_INFO_URL); setLink("backMore", BACKEND_INFO_URL);
+        async function loadSuggestedTracks() {
+            const track = document.getElementById("suggestTrack"); if (!track) return;
+            try {
+                const response = await fetch(MAIN_INDEX_URL, { cache: "no-cache" }); if (!response.ok) throw new Error("HTTP " + response.status);
+                const sourceUrl = new URL(MAIN_INDEX_URL, location.href);
+                const parsed = new DOMParser().parseFromString(await response.text(), "text/html");
+                const cards = [...parsed.querySelectorAll("#tracks .track-card")], seen = new Set(), data = [];
+                cards.forEach(card => {
+                    const title = card.querySelector(".track-title")?.textContent.trim(); if (!title || seen.has(title)) return; seen.add(title);
+                    const img = card.querySelector(".track-image img");
+                    const src = img?.getAttribute("src") || "";
+                    data.push({ title, label: card.querySelector(".track-label")?.textContent.trim() || "مسیر یادگیری", desc: card.querySelector(".track-desc")?.textContent.trim() || "", img: src ? new URL(src, sourceUrl).href : "", alt: img?.getAttribute("alt") || title, action: card.querySelector(".track-bottom span:first-child")?.textContent.trim() || "مشاهده مسیر" });
+                });
+                if (!data.length) throw new Error("No track cards found");
+                track.replaceChildren();
+                function makeCard(item, duplicate = false) {
+                    const card = document.createElement("article"); card.className = "suggest-card"; if (duplicate) card.setAttribute("aria-hidden", "true");
+                    const img = document.createElement("img"); img.src = item.img; img.alt = duplicate ? "" : item.alt; img.loading = "lazy"; card.append(img);
+                    const body = document.createElement("div"); body.className = "suggest-content";
+                    const label = document.createElement("span"); label.className = "suggest-label"; label.textContent = item.label;
+                    const title = document.createElement("h3"); title.textContent = item.title;
+                    const desc = document.createElement("p"); desc.textContent = item.desc;
+                    const bottom = document.createElement("div"); bottom.className = "suggest-bottom";
+                    const action = document.createElement("span"); action.textContent = item.action;
+                    const arrow = document.createElement("span"); arrow.textContent = "←"; bottom.append(action, arrow);
+                    body.append(label, title, desc, bottom); card.append(body); return card;
+                }
+                data.forEach(x => track.append(makeCard(x))); data.forEach(x => track.append(makeCard(x, true)));
+            } catch (err) { track.replaceChildren(); const msg = document.createElement("p"); msg.className = "track-loading"; msg.textContent = "دریافت رشته‌ها از صفحه اصلی انجام نشد. صفحه اصلی باید در آدرس ../../index.html باشد و فایل‌ها از طریق سرور اجرا شوند."; track.append(msg); console.error(err); }
+        }
+        loadSuggestedTracks();
+    </script>
+</body>
+
+</html>
