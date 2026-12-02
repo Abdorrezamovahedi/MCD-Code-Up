@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdorrezamovahedi.github.io/MCD-Code-Up/sitemap.xml
